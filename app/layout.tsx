@@ -13,17 +13,10 @@ export const metadata: Metadata = {
   description: 'Akun CarX Street pilihan NEXA. Pilih garage, cek detail, lalu siap gas.',
   generator: 'NEXA',
   icons: {
-    icon: [
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
+    icon: {
+      url: '/icon.svg',
+      type: 'image/svg+xml',
+    },
   },
 }
 

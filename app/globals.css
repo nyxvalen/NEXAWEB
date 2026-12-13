@@ -32,11 +32,12 @@
   color-scheme: dark;
   --background: #090d0c;
   --foreground: #f4f7ed;
-  --card: #101614;
+  --card: #090d0c;
   --muted-foreground: #a6ada5;
   --primary: #c7ff3d;
   --secondary: #2df6ff;
   --border: rgba(244, 247, 237, 0.13);
+  --line: var(--border);
   --line-strong: rgba(244, 247, 237, 0.26);
   --radius: 0.4rem;
   --max-width: 1280px;
@@ -301,7 +302,7 @@ h2 em {
 }
 
 .button-primary:hover {
-  background: #dcff88;
+  background: var(--foreground);
   box-shadow: 0 0 34px rgba(199, 255, 61, 0.25);
 }
 
@@ -890,7 +891,7 @@ h2 em {
 
 .account-card:hover .card-visual {
   border-color: var(--primary);
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4), 0 0 23px rgba(199, 255, 61, 0.12);
+  box-shadow: 0 15px 45px rgba(9, 13, 12, 0.4), 0 0 23px rgba(199, 255, 61, 0.12);
   transform: translateY(-6px);
 }
 
@@ -1080,7 +1081,7 @@ h2 em {
   overflow: hidden;
   isolation: isolate;
   border: 1px solid var(--border);
-  background: radial-gradient(circle at 50% 42%, rgba(45, 246, 255, 0.15), transparent 35%), #111916;
+  background: radial-gradient(circle at 50% 42%, rgba(45, 246, 255, 0.15), transparent 35%), var(--background);
   text-align: center;
 }
 
@@ -1237,7 +1238,10 @@ details[open] summary span {
 }
 
 .account-dialog {
+  position: fixed;
+  inset: 0;
   width: min(900px, calc(100vw - 36px));
+  margin: auto;
   max-width: none;
   max-height: min(680px, calc(100dvh - 44px));
   overflow: auto;
@@ -1248,7 +1252,7 @@ details[open] summary span {
 }
 
 .account-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.74);
+  background: rgba(9, 13, 12, 0.74);
   backdrop-filter: blur(12px);
 }
 

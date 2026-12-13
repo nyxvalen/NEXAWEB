@@ -62,7 +62,7 @@ function Hero() {
   return (
     <section className="hero container" aria-labelledby="hero-title">
       <div className="hero-copy">
-        <div className="eyebrow"><span className="pulse-dot" /> NEXA / DIGITAL GARAGE / DROP 04</div>
+        <div className="eyebrow"><span className="pulse-dot" /> NEXA / DIGITAL GARAGE / DEMO DROP 04</div>
         <h1 id="hero-title">GARAGE<br /><em>FULL SEND.</em></h1>
         <p className="hero-lede">
           Akun CarX Street yang udah siap bikin lobby panas. No grind. No drama.
@@ -72,7 +72,7 @@ function Hero() {
           <a className="button button-primary" href="#inventory">Lihat stok <span aria-hidden="true">↓</span></a>
           <a className="text-link" href="#how-it-works">Kenapa NEXA? <span aria-hidden="true">↗</span></a>
         </div>
-        <div className="hero-footnote"><span>LIVE DROP</span> — 4 garage masuk hari ini <strong>●</strong></div>
+        <div className="hero-footnote"><span>PREVIEW DROP</span> — 4 garage contoh <strong>●</strong></div>
       </div>
       <div className="hero-art-wrap" aria-label="Visual kendaraan street racing">
         <div className="hero-grid" aria-hidden="true" />
@@ -84,6 +84,7 @@ function Hero() {
             alt="Mobil street racing biru di terowongan kota malam"
             fill
             priority
+            loading="eager"
             sizes="(max-width: 720px) 100vw, 60vw"
           />
         </div>
@@ -96,7 +97,7 @@ function Hero() {
 }
 
 function Ticker() {
-  const highlights = ['NO GRIND', 'INSTANT DELIVERY', 'RARE BUILDS', 'SAFE CHECKOUT']
+  const highlights = ['NO GRIND', 'CURATED BUILDS', 'RARE RIDES', 'NEXA DROP 04']
   const repeated = [...highlights, ...highlights]
 
   return (
@@ -169,9 +170,9 @@ function Manifesto() {
         <a href="#faq" className="text-link">See the fine print <span aria-hidden="true">↗</span></a>
       </div>
       <div className="manifesto-stats" aria-label="Info layanan NEXA">
-        <div><strong>98%</strong><span>repeat buyers</span></div>
-        <div><strong>10M+</strong><span>cash moved</span></div>
-        <div><strong>15m</strong><span>avg delivery</span></div>
+        <div><strong>04</strong><span>sample garages</span></div>
+        <div><strong>03</strong><span>available in demo</span></div>
+        <div><strong>01</strong><span>marked sold out</span></div>
       </div>
     </section>
   )
@@ -230,15 +231,15 @@ function Faq() {
       <div className="faq-list">
         <details open>
           <summary>Gimana cara beli akun di NEXA?<span aria-hidden="true">+</span></summary>
-          <div className="faq-answer">Pilih akun yang kamu suka, buka detailnya, lalu klik <strong>Secure this garage</strong>. Tim kami akan menghubungi kamu untuk konfirmasi username, pembayaran, dan pengiriman detail akun.</div>
+          <div className="faq-answer">Pilih akun untuk melihat detail dan klik <strong>Secure this garage</strong> untuk membuka draft email. Alur kontak, pembayaran, dan serah terima belum dihubungkan pada preview ini.</div>
         </details>
         <details>
           <summary>Berapa lama akun dikirim?<span aria-hidden="true">+</span></summary>
-          <div className="faq-answer">Biasanya kurang dari 15 menit setelah pembayaran terverifikasi. Untuk jam sibuk, pit crew akan update statusnya lewat kanal chat yang kamu pilih.</div>
+          <div className="faq-answer">Durasi pengiriman belum ditetapkan pada preview ini. Tambahkan proses transaksi dan serah terima NEXA sebelum menjanjikan estimasi ke pembeli.</div>
         </details>
         <details>
           <summary>Akun ini aman dan bisa langsung dipakai?<span aria-hidden="true">+</span></summary>
-          <div className="faq-answer">Setiap listing melewati pengecekan basic sebelum tayang. Setelah serah terima, kami sarankan langsung mengganti password dan menyalakan recovery sesuai opsi yang tersedia di game.</div>
+          <div className="faq-answer">Listing pada halaman ini hanya contoh visual dan belum diverifikasi untuk dijual. Jika nanti ada transaksi sungguhan, serah terima harus menyertakan langkah penggantian password serta recovery akun.</div>
         </details>
         <details>
           <summary>Bisa request garage atau mobil tertentu?<span aria-hidden="true">+</span></summary>
@@ -259,6 +260,7 @@ function Footer() {
         <a href="#faq">FAQ</a>
         <span>© 2026 NEXA</span>
       </div>
+      <p className="demo-note">Preview only — listing, harga, stok, dan email kontak masih contoh.</p>
     </footer>
   )
 }
@@ -293,7 +295,7 @@ function AccountDialog({ account, onClose }: { account: Account | null; onClose:
       }}
     >
       {account ? (
-        <section className="account-modal" aria-modal="true" role="document">
+        <section className="account-modal">
           <button className="modal-close" type="button" aria-label="Tutup detail" onClick={onClose}>×</button>
           <div className="modal-image">
             <Image src={account.image} alt={`Mobil street racing untuk akun ${account.title}`} fill sizes="(max-width: 720px) 100vw, 40vw" />
