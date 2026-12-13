@@ -101,9 +101,12 @@ async function requestGateway(
   params: JsonRecord = {},
 ) {
   const { apiKey, secretKey } = getCredentials()
-  const enhancedMode = ['enhanced', 'enhanced-hmac'].includes(
-    process.env.SEKALIPAY_SIGNATURE_MODE?.trim().toLowerCase() ?? '',
-  )
+  const signatureMode = process.env.SEKALIPAY_SIGNATURE_MODE?.trim().toLowerCase()
+  const supportedSignatureModes = ['enhanced', 'enhanced-hmac', 'ip-whitelist', 'raw-body']
+  if (signatureMode && !supportedSignatureModes.includes(signatureMode)) {
+    throw new Error('SekaliPay signature mode is not supported')
+  }
+  const enhancedMode = !['ip-whitelist', 'raw-body'].includes(signatureMode ?? '')
   const timestamp = Math.floor(Date.now() / 1000).toString()
   const signature = enhancedMode
     ? signEnhancedRequest(method, path, params, timestamp, secretKey)
