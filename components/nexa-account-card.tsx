@@ -1,8 +1,8 @@
 'use client'
 
 import Image from 'next/image'
-import type { Account } from '@/lib/nexa-accounts'
-import { formatIdr } from '@/lib/nexa-accounts'
+import type { Account } from '@/lib/nexa-types'
+import { formatIdr } from '@/lib/nexa-types'
 
 type NexaAccountCardProps = {
   account: Account

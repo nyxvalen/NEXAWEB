@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import NexaAccountCard from '@/components/nexa-account-card'
-import { accounts, formatIdr, type Account } from '@/lib/nexa-accounts'
+import { formatIdr, type Account, type Rarity } from '@/lib/nexa-types'
 
 const supportEmail = 'hello@nexa.id'
 const filterOptions = [
@@ -27,7 +27,7 @@ function Brand({ footer = false }: { footer?: boolean }) {
   )
 }
 
-function Header() {
+function Header({ stockCount }: { stockCount: number }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
@@ -35,7 +35,9 @@ function Header() {
       <nav className="nav container" aria-label="Navigasi utama">
         <Brand />
         <div className={`nav-links${menuOpen ? ' is-open' : ''}`} id="primary-navigation">
-          <a href="#inventory" onClick={() => setMenuOpen(false)}>Stock <span>04</span></a>
+          <a href="#inventory" onClick={() => setMenuOpen(false)}>
+            Stock <span>{String(stockCount).padStart(2, '0')}</span>
+          </a>
           <a href="#how-it-works" onClick={() => setMenuOpen(false)}>How it works</a>
           <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
         </div>
@@ -58,7 +60,7 @@ function Header() {
   )
 }
 
-function Hero() {
+function Hero({ garageCount }: { garageCount: number }) {
   return (
     <section className="hero container" aria-labelledby="hero-title">
       <div className="hero-copy">
@@ -72,7 +74,9 @@ function Hero() {
           <a className="button button-primary" href="#inventory">Lihat stok <span aria-hidden="true">↓</span></a>
           <a className="text-link" href="#how-it-works">Kenapa NEXA? <span aria-hidden="true">↗</span></a>
         </div>
-        <div className="hero-footnote"><span>LIVE DROP</span> — 4 garage masuk hari ini <strong>●</strong></div>
+        <div className="hero-footnote">
+          <span>LIVE DROP</span> — {garageCount} garage masuk hari ini <strong>●</strong>
+        </div>
       </div>
       <div className="hero-art-wrap" aria-label="Visual kendaraan street racing">
         <div className="hero-grid" aria-hidden="true" />
@@ -112,9 +116,24 @@ function Ticker() {
   )
 }
 
-function Inventory({ onOpen }: { onOpen: (account: Account) => void }) {
+function matchesFilter(account: Account, filter: FilterValue) {
+  if (filter === 'all') return true
+  if (filter === 'budget') return account.price < 200000
+  return account.rarity === (filter as Rarity)
+}
+
+function Inventory({
+  accounts,
+  onOpen,
+}: {
+  accounts: Account[]
+  onOpen: (account: Account) => void
+}) {
   const [filter, setFilter] = useState<FilterValue>('all')
-  const visibleAccounts = accounts.filter((account) => filter === 'all' || account.rarity === filter)
+  const visibleAccounts = accounts.filter((account) => matchesFilter(account, filter))
+  const availableCount = accounts.filter((account) => account.status === 'available').length
+  const countFor = (value: FilterValue) =>
+    value === 'all' ? accounts.length : accounts.filter((account) => matchesFilter(account, value)).length
 
   return (
     <section className="inventory-section container" id="inventory">
@@ -137,11 +156,13 @@ function Inventory({ onOpen }: { onOpen: (account: Account) => void }) {
               type="button"
               aria-pressed={filter === option.value}
             >
-              {option.label}{option.value === 'all' ? <span>04</span> : null}
+              {option.label}<span>{String(countFor(option.value)).padStart(2, '0')}</span>
             </button>
           ))}
         </div>
-        <div className="stock-indicator"><i /> 03 / 04 AVAILABLE</div>
+        <div className="stock-indicator">
+          <i /> {String(availableCount).padStart(2, '0')} / {String(accounts.length).padStart(2, '0')} AVAILABLE
+        </div>
       </div>
       <div className="inventory-grid" aria-live="polite" aria-atomic="false">
         {visibleAccounts.map((account, index) => (
@@ -257,6 +278,7 @@ function Footer() {
       <div className="footer-links">
         <a href={`mailto:${supportEmail}`}>Contact pit crew</a>
         <a href="#faq">FAQ</a>
+        <a href="/admin">Stock manager</a>
         <span>© 2026 NEXA</span>
       </div>
     </footer>
@@ -275,8 +297,9 @@ function AccountDialog({ account, onClose }: { account: Account | null; onClose:
   }, [account])
 
   const soldOut = account?.status === 'soldout'
-  const subject = account ? `${soldOut ? 'Join waitlist' : 'Secure this garage'} - ${account.title}` : ''
-  const contactHref = `mailto:${supportEmail}?subject=${encodeURIComponent(subject)}`
+  const subject = account ? `Join waitlist - ${account.title}` : ''
+  const waitlistHref = `mailto:${supportEmail}?subject=${encodeURIComponent(subject)}`
+  const checkoutHref = account ? `/checkout/${account.id}` : '#'
 
   return (
     <dialog
@@ -307,7 +330,10 @@ function AccountDialog({ account, onClose }: { account: Account | null; onClose:
             </div>
             <div className="modal-bottom">
               <strong>{formatIdr(account.price)}</strong>
-              <a className={`button button-primary${soldOut ? ' is-disabled' : ''}`} href={contactHref}>
+              <a
+                className={`button button-primary${soldOut ? ' is-disabled' : ''}`}
+                href={soldOut ? waitlistHref : checkoutHref}
+              >
                 {soldOut ? 'Join waitlist' : 'Secure this garage'} <span aria-hidden="true">↗</span>
               </a>
             </div>
@@ -318,17 +344,17 @@ function AccountDialog({ account, onClose }: { account: Account | null; onClose:
   )
 }
 
-export default function NexaStorefront() {
+export default function NexaStorefront({ accounts }: { accounts: Account[] }) {
   const [selectedAccount, setSelectedAccount] = useState<Account | null>(null)
 
   return (
     <div className="site-shell" id="top">
       <div className="noise" aria-hidden="true" />
-      <Header />
+      <Header stockCount={accounts.length} />
       <main>
-        <Hero />
+        <Hero garageCount={accounts.length} />
         <Ticker />
-        <Inventory onOpen={setSelectedAccount} />
+        <Inventory accounts={accounts} onOpen={setSelectedAccount} />
         <Manifesto />
         <Process />
         <FinalCallToAction />
